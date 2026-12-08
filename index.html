@@ -56,10 +56,11 @@ body{min-height:100dvh;display:grid;place-items:center;padding:8px;background:ra
 .mu .x{display:none}.mu.off .x{display:block}.mu.off .w{display:none}
 .lg{padding:0 8px;display:flex;gap:4px;align-items:center}.lg b{opacity:.4}.lg b.on{opacity:1;color:#ffd75a}.lg i{opacity:.3;font-style:normal}
 .solar{width:84px}
+.made{margin-top:16px;text-align:center;font:600 9px Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#7d8491;text-shadow:0 1px 0 rgba(0,0,0,.6);pointer-events:none}
 </style></head><body>
 <div class="calc" id="calc"><div class="top"><div class="brand">CASIO FX-STYLE<small>SCIENTIFIC · 991-LIKE</small></div><div class="tools"><button class="lg" id="lang" type="button"><b data-l="en">EN</b><i>|</i><b data-l="vi">VI</b></button><button class="mu" id="mute" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div><div class="solar" id="solar"></div></div>
 <div class="bezel"><div class="lcd boot" id="lcd"><div class="ind" id="ind"><span data-i="shift">S</span><span data-i="alpha">A</span><span data-i="hyp">HYP</span><span data-i="ang" id="ang">DEG</span><span data-i="m">M</span><span data-i="math">Math</span><span data-i="eng">ENG</span><span data-i="sto">STO</span><span data-i="rcl">RCL</span><span data-i="mn" id="mn" style="margin-left:auto;white-space:nowrap"></span></div><div class="ex" id="ex"></div><div class="res" id="res"></div><div id="app"></div><div id="menu"></div></div></div>
-<div id="set"></div><div class="g g6" id="g6"></div><div class="g g5" id="g5"></div></div>
+<div id="set"></div><div class="g g6" id="g6"></div><div class="g g5" id="g5"></div><div class="made">Made by Leminh</div></div>
 <script>
 // ---------- ENGINE ----------
 const S={t:[],c:0,shift:false,alpha:false,hyp:false,deg:true,eng:false,fr:false,on:true,ans:0,last:null,fresh:false,err:null,res:'',pend:null,hist:[],hi:-1,vars:{A:0,B:0,C:0,D:0,E:0,F:0,X:0,Y:0,M:0}};
