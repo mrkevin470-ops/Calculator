@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FX-991 Style Scientific Calculator</title>
-<meta name="claude:search" content="A Casio fx-991 style scientific calculator. Press keys or type to calculate, open the MENU for Complex, Stat, Base-N, Matrix, Vector, Table, Equation, Spreadsheet and Ratio modes, and use SHIFT + MENU for settings. Dark gadget look with a green, amber or dark LCD; scales to fit phone and desktop screens.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>CASIO fx-880BTG ClassWiz Style Calculator</title>
+<meta name="claude:search" content="A Casio fx-880BTG ClassWiz style scientific calculator. Press keys or type to calculate, open the MENU for Complex, Stat, Base-N, Matrix, Vector, Table, Equation, Spreadsheet and Ratio modes, and use SHIFT + MENU for settings (language, units, LCD look and a custom background photo). Dark gadget look with a grey, amber or dark LCD; scales to fit phone and desktop screens.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-:root{--lcd1:#cbd5a9;--lcd2:#b4c18f;--ink:#18210f;--bh:40px}
+:root{--lcd1:#dcdfda;--lcd2:#c6cac3;--ink:#1a1c19;--bh:40px}
 .amber{--lcd1:#ffcf6b;--lcd2:#f0a531;--ink:#2b1500}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -56,11 +56,23 @@ body{min-height:100dvh;display:grid;place-items:center;padding:8px;background:ra
 .mu .x{display:none}.mu.off .x{display:block}.mu.off .w{display:none}
 .lg{padding:0 8px;display:flex;gap:4px;align-items:center}.lg b{opacity:.4}.lg b.on{opacity:1;color:#ffd75a}.lg i{opacity:.3;font-style:normal}
 .solar{width:84px}
+.sth{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sth h3{margin:0!important;padding-left:2px}
+#sx{width:24px;height:24px;border-radius:7px;border:1px solid #444b57;background:#12151a;color:#fff;font:700 15px/1 Inter,sans-serif;cursor:pointer;padding:0}#sx:hover{background:#2c3340}
+#set p.tip{color:#ff5d5d;font-size:11px;font-weight:600;margin-top:10px}
+#set .savebtn{width:100%;margin-top:6px;padding:8px;border-radius:8px;border:1px solid #444b57;background:#1c2028;color:#fff;font:600 12px Inter,sans-serif;cursor:pointer}#set .savebtn.dirty{background:linear-gradient(#ffe24d,#e0b400);color:#1b1500;border-color:#f0c419}
+html.hasbg body{background:linear-gradient(rgba(8,10,14,.5),rgba(8,10,14,.5)),var(--bgimg) center/cover no-repeat fixed}
+#set button.bgb{font:inherit;font-size:11px;background:#12151a;color:#fff;border:1px solid #444b57;border-radius:5px;padding:3px 7px;cursor:pointer}
+.g6{grid-template-columns:repeat(5,1fr)}
+.brand{font-size:20px;letter-spacing:.2em}.brand small{letter-spacing:.14em}
+.nav{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;align-items:center;margin-top:14px}
+.nl,.nr{display:grid;gap:8px}.nl .k,.nr .k{height:30px;font-size:9.5px;border-radius:15px;color:#fff;background:linear-gradient(#444850,#24262b);box-shadow:0 3px 0 #0b0c0e,0 5px 7px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2)}.nr .k{font-size:12px}
+.dp{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,28px);gap:3px}.dp .k{height:100%;font-size:11px;box-shadow:0 3px 0 #0b0c0e,0 4px 6px rgba(0,0,0,.6)}
+.dp .u{grid-area:1/2}.dp .l{grid-area:2/1}.dp .r{grid-area:2/3}.dp .d{grid-area:3/2}.dp .ok{grid-area:2/2;border-radius:50%;color:#fff;font-size:10px;background:linear-gradient(#585d66,#33363c)}
 .made{margin-top:16px;text-align:center;font:600 9px Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#7d8491;text-shadow:0 1px 0 rgba(0,0,0,.6);pointer-events:none}
 </style></head><body>
-<div class="calc" id="calc"><div class="top"><div class="brand">CASIO FX-STYLE<small>SCIENTIFIC · 991-LIKE</small></div><div class="tools"><button class="lg" id="lang" type="button"><b data-l="en">EN</b><i>|</i><b data-l="vi">VI</b></button><button class="mu" id="mute" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div><div class="solar" id="solar"></div></div>
+<div class="calc" id="calc"><div class="top"><div class="brand">CASIO<small>fx-880BTG · CLASSWIZ</small></div><div class="tools"><button class="lg" id="lang" type="button"><b data-l="en">EN</b><i>|</i><b data-l="vi">VI</b></button><button class="mu" id="mute" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div><div class="solar" id="solar"></div></div>
 <div class="bezel"><div class="lcd boot" id="lcd"><div class="ind" id="ind"><span data-i="shift">S</span><span data-i="alpha">A</span><span data-i="hyp">HYP</span><span data-i="ang" id="ang">DEG</span><span data-i="m">M</span><span data-i="math">Math</span><span data-i="eng">ENG</span><span data-i="sto">STO</span><span data-i="rcl">RCL</span><span data-i="mn" id="mn" style="margin-left:auto;white-space:nowrap"></span></div><div class="ex" id="ex"></div><div class="res" id="res"></div><div id="app"></div><div id="menu"></div></div></div>
-<div id="set"></div><div class="g g6" id="g6"></div><div class="g g5" id="g5"></div><div class="made">Made by Leminh</div></div>
+<input type="file" id="bgfile" accept="image/*" hidden><div id="set"></div><div class="nav"><div class="nl"><button class="k" data-k="on" id="k_on">ON</button><button class="k" data-k="home" id="k_home">HOME</button><button class="k" data-k="settings" id="k_settings">SETTINGS</button></div><div class="dp"><button class="k ar u" data-k="up" id="k_up">▲</button><button class="k ar l" data-k="left" id="k_left">◀</button><button class="k ok" data-k="ok" id="k_ok">OK</button><button class="k ar r" data-k="right" id="k_right">▶</button><button class="k ar d" data-k="down" id="k_down">▼</button></div><div class="nr"><button class="k" data-k="pgup" id="k_pgup">▲</button><button class="k" data-k="pgdn" id="k_pgdn">▼</button></div></div><div class="g g6" id="g6"></div><div class="g g5" id="g5"></div><div class="made">Made by Leminh</div></div>
 <script>
 // ---------- ENGINE ----------
 const S={t:[],c:0,shift:false,alpha:false,hyp:false,deg:true,eng:false,fr:false,on:true,ans:0,last:null,fresh:false,err:null,res:'',pend:null,hist:[],hi:-1,vars:{A:0,B:0,C:0,D:0,E:0,F:0,X:0,Y:0,M:0}};
@@ -105,11 +117,12 @@ const K=[['shift','SHIFT','','','sh'],['alpha','ALPHA','','','alk'],['left','◀
 ['d4','4','','','nm'],['d5','5','','','nm'],['d6','6','','','nm'],['times','×','','','op'],['div','÷','','','op'],
 ['d1','1','','','nm'],['d2','2','','','nm'],['d3','3','','','nm'],['plus','+','','','op'],['minus','−','','','op'],
 ['d0','0','','','nm'],['dot','.','','','nm'],['exp','×10ˣ','','','nm'],['ans','Ans','','','nm'],['eq','=','','','eq']];
+K.length=0;K.push(['shift','SHIFT','','','sh'],['alpha','VAR','','','alk'],['func','f(x)','','','fn'],['cat','▤','','','fn'],['tools','⋯','','','fn'],['xv','x','','B','fn'],['frac','a⁄b','','A','fn'],['sqrt','√','∛','','fn'],['x2','x²','x³','','fn'],['xy','xʸ','ʸ√','','fn'],['log','log','10ˣ','','fn'],['ln','ln','eˣ','','fn'],['ans','Ans','','M','fn'],['sin','sin','sin⁻¹','D','fn'],['cos','cos','cos⁻¹','E','fn'],['tan','tan','tan⁻¹','F','fn'],['lp','(','','X','fn'],['rp',')','','Y','fn'],['inv','x⁻¹','','C','fn'],['pi','π','e','','fn'],['d7','7','','','nm'],['d8','8','','','nm'],['d9','9','','','nm'],['del','DEL','INS','','dl'],['ac','AC','OFF','','dl'],['d4','4','','','nm'],['d5','5','','','nm'],['d6','6','','','nm'],['times','×','','','op'],['div','÷','','','op'],['d1','1','','','nm'],['d2','2','','','nm'],['d3','3','','','nm'],['plus','+','','','op'],['minus','−','','','op'],['d0','0','','','nm'],['dot','.','','','nm'],['exp','×10ˣ','','','nm'],['sd','FORMAT','','','fn'],['eq','EXE','','','eq']);
 K.forEach((k,i)=>{const[id,l,s,a,c]=k,w=document.createElement('div');w.className='kw';
- w.innerHTML=(i<6?'':`<div class="lab"><span class="sl">${s}</span><span class="al">${a}</span></div>`)+`<button class="k ${c}${s?' hs':''}" data-k="${id}" id="k_${id}"><span class="pl">${l}</span></button>`;(i<6?$('g6'):$('g5')).append(w)});
+ w.innerHTML=(i<5?'':`<div class="lab"><span class="sl">${s}</span><span class="al">${a}</span></div>`)+`<button class="k ${c}${s?' hs':''}" data-k="${id}" id="k_${id}"><span class="pl">${l}</span></button>`;(i<5?$('g6'):$('g5')).append(w)});
 $('k_exp').firstChild.style.fontSize='11.5px';
-const SIMPLE={x2:['²','³'],xy:['^','ʸ√'],sqrt:['√(','∛('],log:['log(','10^('],ln:['ln(','e^('],inv:['⁻¹'],lp:['('],rp:[')'],pi:['π','e'],ee:['e'],fact:['!'],abs:['abs('],int:['Int(','Intg('],times:['×'],div:['÷'],plus:['+'],minus:['−'],dot:['.'],ans:['Ans']};
-const LET={sin:'D',cos:'E',tan:'F',lp:'X',rp:'Y',mp:'M',dms:'A',hyp:'B',inv:'C'},OPS=['+','−','×','÷','^','²','³','⁻¹','!','ʸ√'];
+const SIMPLE={x2:['²','³'],xy:['^','ʸ√'],sqrt:['√(','∛('],log:['log(','10^('],ln:['ln(','e^('],xv:['X'],inv:['⁻¹'],lp:['('],rp:[')'],pi:['π','e'],ee:['e'],fact:['!'],abs:['abs('],int:['Int(','Intg('],times:['×'],div:['÷'],plus:['+'],minus:['−'],dot:['.'],ans:['Ans']};
+const LET={frac:'A',xv:'B',ans:'M',sin:'D',cos:'E',tan:'F',lp:'X',rp:'Y',mp:'M',dms:'A',hyp:'B',inv:'C'},OPS=['+','−','×','÷','^','²','³','⁻¹','!','ʸ√'];
 function ins(tok){if(S.mode!=='calc'){if(S.fi)S.fi.value+=tok;appRun();return}if(S.err){S.err=null;S.res=''}if(S.fresh){S.fresh=false;S.t=OPS.includes(tok)?['Ans']:[];S.c=S.t.length;S.res=''}S.t.splice(S.c,0,tok);S.c++}
 function runInfo(){let i=S.c-1;while(i>=0&&/^[0-9.]$/.test(S.t[i]))i--;return{i,n:S.c-1-i}}
 function fracKey(){if(S.mode!=='calc'){ins('/');return}if(S.err||S.fresh)return;const{i,n}=runInfo();if(!n)return;if(S.t[i]==='⁄')S.t[i]='⌟';ins('⁄')}
@@ -127,7 +140,12 @@ function beep(id){if(mute)return;try{AC_=AC_||new(window.AudioContext||window.we
  if(navigator.vibrate)navigator.vibrate(6)}
 
 function press(id){beep(id);
- if(!S.on){if(id==='ac'){boot();render()}return}
+ if(!S.on){if(id==='ac'||id==='on'){boot();render()}return}
+ if(id==='on')return;
+ const AL={ok:'eq',pgup:'up',pgdn:'down',tools:'dms',home:'mode'};if(id==='home')S.shift=false;id=AL[id]||id;
+ if(id==='settings'){if(S.view==='set'){closeSet();return}S.shift=S.alpha=false;return openSet()}
+ if(id==='cat'){if(S.view==='menu'&&S.cat){S.view='';S.cat=false;return render()}if(S.view)return;S.shift=S.alpha=false;return openCat()}
+ if(id==='func'){if(S.view)return;S.shift=S.alpha=false;return pickMode(6)}
  if(S.view==='set')return setKey(id);if(S.view==='menu')return menuKey(id);
  let sh=S.shift,al=S.alpha;
  if(id==='shift'){S.shift=!S.shift;S.alpha=false;return render()}if(id==='alpha'){S.alpha=!S.alpha;S.shift=false;S.pend=S.alpha?S.pend:null;return render()}
@@ -172,23 +190,26 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(!S.vi
 
 
 // ===== MENU / SETTINGS / APPS =====
-const LG={en:{n:'English',ap:['Calculate','Complex','Statistics','Base-N','Matrix','Vector','Table','Equation','Spreadsheet','Ratio'],st:['Input/Output','Angle Unit','Language','Number Format','Digit Separator','Theme','Contrast','Backlight'],e:['Math ERROR','Syntax ERROR'],t:'Settings',u:{sub:'SCIENTIFIC · 991-LIKE',light:'Toggle backlight',on:'Sound on',off:'Sound off',lang:'Language: English',ang:['Degree (°)','Radian (rad)','Gradian (grad)'],th:['Green LCD','Amber LCD','Dark LCD'],sep:['Off','1,000','1 000']}},
+const LG={en:{n:'English',ap:['Calculate','Complex','Statistics','Base-N','Matrix','Vector','Table','Equation','Spreadsheet','Ratio'],st:['Input/Output','Angle Unit','Language','Number Format','Digit Separator','Theme','Contrast','Backlight'],e:['Math ERROR','Syntax ERROR'],t:'Settings',u:{sub:'fx-880BTG · CLASSWIZ',light:'Toggle backlight',on:'Sound on',off:'Sound off',lang:'Language: English',ang:['Degree (°)','Radian (rad)','Gradian (grad)'],th:['Grey LCD','Amber LCD','Dark LCD'],sep:['Off','1,000','1 000'],bg:{l:'Background',pick:'Choose image',reset:'Reset',ok:'Background applied',big:'Applied, but too large to save for next visit',err:'Could not load that image',cleared:'Background cleared'},sv:{save:'Save',tip:'Remember to press "Save" before leaving.',saved:'Saved ✓',x:'Close'}}},
 es:{n:'Español',ap:['Calcular','Complejo','Estadística','Base-N','Matriz','Vector','Tabla','Ecuación','Hoja de cálculo','Razón'],st:['Entrada/Salida','Unidad angular','Idioma','Formato numérico','Separador de dígitos','Tema','Contraste','Luz de fondo'],e:['Error matemático','Error de sintaxis'],t:'Configuración'},
 fr:{n:'Français',ap:['Calculer','Complexe','Statistiques','Base-N','Matrice','Vecteur','Tableau','Équation','Tableur','Rapport'],st:['Entrée/Sortie','Unité d’angle','Langue','Format numérique','Séparateur','Thème','Contraste','Rétroéclairage'],e:['Erreur math','Erreur syntaxe'],t:'Réglages'},
 de:{n:'Deutsch',ap:['Berechnen','Komplex','Statistik','Basis-N','Matrix','Vektor','Tabelle','Gleichung','Tabellenkalk.','Verhältnis'],st:['Ein-/Ausgabe','Winkeleinheit','Sprache','Zahlenformat','Tausendertrenner','Design','Kontrast','Hintergrundlicht'],e:['Math-Fehler','Syntaxfehler'],t:'Einstellungen'},
 pt:{n:'Português',ap:['Calcular','Complexo','Estatística','Base-N','Matriz','Vetor','Tabela','Equação','Planilha','Razão'],st:['Entrada/Saída','Unidade angular','Idioma','Formato numérico','Separador','Tema','Contraste','Luz de fundo'],e:['Erro matemático','Erro de sintaxe'],t:'Configurações'},
 ja:{n:'日本語',ap:['計算','複素数','統計','n進数','行列','ベクトル','表','方程式','表計算','比'],st:['入出力','角度単位','言語','表示形式','桁区切り','テーマ','コントラスト','バックライト'],e:['数学エラー','構文エラー'],t:'設定'},
-vi:{n:'Tiếng Việt',ap:['Tính toán','Số phức','Thống kê','Cơ số N','Ma trận','Vectơ','Bảng','Phương trình','Bảng tính','Tỉ lệ'],st:['Nhập/Xuất','Đơn vị góc','Ngôn ngữ','Định dạng số','Dấu phân cách','Giao diện','Độ tương phản','Đèn nền'],e:['Lỗi Toán học','Lỗi Cú pháp'],t:'Cài đặt',u:{sub:'KHOA HỌC · 991',light:'Đổi màu màn hình',on:'Âm thanh: bật',off:'Âm thanh: tắt',lang:'Ngôn ngữ: Tiếng Việt',ang:['Độ (°)','Radian (rad)','Gradian (grad)'],th:['LCD xanh','LCD hổ phách','LCD tối'],sep:['Tắt','1,000','1 000']}}};
+vi:{n:'Tiếng Việt',ap:['Tính toán','Số phức','Thống kê','Cơ số N','Ma trận','Vectơ','Bảng','Phương trình','Bảng tính','Tỉ lệ'],st:['Nhập/Xuất','Đơn vị góc','Ngôn ngữ','Định dạng số','Dấu phân cách','Giao diện','Độ tương phản','Đèn nền'],e:['Lỗi Toán học','Lỗi Cú pháp'],t:'Cài đặt',u:{sub:'fx-880BTG · CLASSWIZ',light:'Đổi màu màn hình',on:'Âm thanh: bật',off:'Âm thanh: tắt',lang:'Ngôn ngữ: Tiếng Việt',ang:['Độ (°)','Radian (rad)','Gradian (grad)'],th:['LCD xám','LCD hổ phách','LCD tối'],sep:['Tắt','1,000','1 000'],bg:{l:'Ảnh nền',pick:'Chọn ảnh',reset:'Đặt lại',ok:'Đã áp dụng ảnh nền',big:'Đã áp dụng, nhưng quá lớn để lưu cho lần sau',err:'Không tải được ảnh này',cleared:'Đã xóa ảnh nền'},sv:{save:'Lưu',tip:'Nhớ nhấn "Lưu" trước khi thoát.',saved:'Đã lưu ✓',x:'Đóng'}}}};
 const SET={io:'math',ang:'deg',lang:(()=>{const l=ST.get('calcLang','en');return LG[l]?l:'en'})(),nf:'norm2',nd:2,sep:'off',theme:'green',ct:1,gl:.4},T=()=>LG[SET.lang],errT=c=>T().e[c==='M'?0:1];
+try{Object.assign(SET,JSON.parse(ST.get('calcSet','{}')))}catch(e){}{const l=ST.get('calcLang',SET.lang);SET.lang=LG[l]?l:'en'}
 S.mode='calc';S.view='';S.sr=0;S.fi=null;
 const appEl=$('app'),menuEl=$('menu'),setEl=$('set'),g=id=>document.getElementById(id),MODES=['calc','complex','stat','base','matrix','vector','table','eqn','sheet','ratio'],ICO=['±','i','σ','N','▦','→','ƒ','=','▤','A:B'];let mi=0;
 // ---- menu
-function renderMenu(){menuEl.innerHTML=MODES.map((m,i)=>`<div class="mi${i===mi?' sel':''}" data-i="${i}"><b>${ICO[i]}</b>${(i+1)%10}. ${T().ap[i]}</div>`).join('')}
+function renderMenu(){if(S.cat){menuEl.innerHTML=CAT.map((c,i)=>'<div class="mi'+(i===mi?' sel':'')+'" data-i="'+i+'"><b>'+(c[0]==='@'?c.slice(1).toUpperCase():c.replace('(',''))+'</b>'+((i+1)%10)+'</div>').join('');return}menuEl.innerHTML=MODES.map((m,i)=>`<div class="mi${i===mi?' sel':''}" data-i="${i}"><b>${ICO[i]}</b>${(i+1)%10}. ${T().ap[i]}</div>`).join('')}
 menuEl.addEventListener('click',e=>{const m=e.target.closest('.mi');if(m)pickMode(+m.dataset.i)});
-function openMenu(){S.view='menu';mi=Math.max(0,MODES.indexOf(S.mode));render()}
-function pickMode(i){mi=i;S.view='';const m=MODES[i];if(m!==S.mode||m!=='calc'){S.mode=m;S.fi=null;if(m!=='calc')appInit(m)}render()}
+const CAT=['abs(','Int(','Intg(','!','@sto','@rcl','@mp','@mm','@hyp','@eng'];
+function openCat(){S.view='menu';S.cat=true;mi=0;render()}
+function openMenu(){S.view='menu';S.cat=false;mi=Math.max(0,MODES.indexOf(S.mode));render()}
+function pickMode(i){if(S.cat){S.cat=false;S.view='';const c=CAT[i];if(c){if(c[0]==='@')press(c.slice(1));else ins(c)}return render()}mi=i;S.view='';const m=MODES[i];if(m!==S.mode||m!=='calc'){S.mode=m;S.fi=null;if(m!=='calc')appInit(m)}render()}
 function menuKey(id){const d=/^d(\d)$/.exec(id);if(d)return pickMode(d[1]==='0'?9:d[1]-1);
- if(id==='left')mi=(mi+9)%10;else if(id==='right')mi=(mi+1)%10;else if(id==='up'||id==='down')mi=(mi+5)%10;else if(id==='eq')return pickMode(mi);else if(id==='mode'||id==='ac'){S.view='';return render()}render()}
+ if(id==='left')mi=(mi+9)%10;else if(id==='right')mi=(mi+1)%10;else if(id==='up'||id==='down')mi=(mi+5)%10;else if(id==='eq')return pickMode(mi);else if(id==='mode'||id==='ac'){S.view='';S.cat=false;return render()}render()}
 // ---- settings
 function buildSet(){const t=T(),o=(a,i)=>a.map((x,j)=>`<option${j===i?' selected':''}>${x}</option>`).join(''),sl=(id,v,a,b,st)=>`<input id="${id}" type="range" min="${a}" max="${b}" step="${st}" value="${v}">`;
  const rows=[['<select id="s0">'+o(['MathI/MathO','LineI/LineO'],SET.io==='math'?0:1)+'</select>'],
@@ -197,17 +218,17 @@ function buildSet(){const t=T(),o=(a,i)=>a.map((x,j)=>`<option${j===i?' selected
  ['<select id="s3">'+o(['Norm 1','Norm 2','Fix','Sci'],['norm1','norm2','fix','sci'].indexOf(SET.nf))+'</select><select id="s3b">'+o([0,1,2,3,4,5,6,7,8,9],SET.nd)+'</select>'],
  ['<select id="s4">'+o(U().sep,['off','comma','space'].indexOf(SET.sep))+'</select>'],
  ['<select id="s5">'+o(U().th,['green','amber','dark'].indexOf(SET.theme))+'</select>'],
- [sl('s6',SET.ct,.6,1.5,.05)],[sl('s7',SET.gl,0,1,.05)]];
- setEl.innerHTML=`<h3>⚙ ${t.t}</h3>`+rows.map((r,i)=>`<div class="sr${i===S.sr?' on':''}" data-r="${i}"><label>${i+1}. ${t.st[i]}</label><span>${r[0]}</span></div>`).join('')+'<p>▲▼ · ◀▶ · 1–8 · AC</p>';
- setEl.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',readSet));setEl.querySelectorAll('.sr').forEach(r=>r.addEventListener('mousedown',()=>{S.sr=+r.dataset.r;hlSet()}))}
+ [sl('s6',SET.ct,.6,1.5,.05)],[sl('s7',SET.gl,0,1,.05)],['<button id="s8" type="button" class="bgb">'+U().bg.pick+'</button>'+(BG.url?'<button id="s8r" type="button" class="bgb">'+U().bg.reset+'</button>':'')]];
+ setEl.innerHTML=`<div class="sth"><button id="sx" type="button" title="${U().sv.x}">×</button><h3>⚙ ${t.t}</h3></div>`+rows.map((r,i)=>`<div class="sr${i===S.sr?' on':''}" data-r="${i}"><label>${i+1}. ${t.st[i]||U().bg.l}</label><span>${r[0]}</span></div>`).join('')+'<p id="bgmsg">'+(BG.msg||'')+'</p><p class="tip">'+U().sv.tip+'</p><button id="savebtn" type="button" class="savebtn">'+U().sv.save+'</button><p>▲▼ · ◀▶ · 1–9 · AC</p>';
+ setEl.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',readSet));setEl.querySelectorAll('.sr').forEach(r=>r.addEventListener('mousedown',()=>{S.sr=+r.dataset.r;hlSet()}));const b1=g('s8'),b2=g('s8r');b1.onclick=()=>g('bgfile').click();if(b2)b2.onclick=clearBg;g('sx').onclick=()=>closeSet();g('savebtn').onclick=saveSet;dirtyUI()}
 const hlSet=()=>setEl.querySelectorAll('.sr').forEach((r,i)=>r.classList.toggle('on',i===S.sr));
 function readSet(){const lc=Object.keys(LG)[g('s2').selectedIndex]!==SET.lang;SET.io=g('s0').selectedIndex?'line':'math';SET.ang=['deg','rad','gra'][g('s1').selectedIndex];SET.lang=Object.keys(LG)[g('s2').selectedIndex];SET.nf=['norm1','norm2','fix','sci'][g('s3').selectedIndex];SET.nd=g('s3b').selectedIndex;SET.sep=['off','comma','space'][g('s4').selectedIndex];SET.theme=['green','amber','dark'][g('s5').selectedIndex];SET.ct=+g('s6').value;SET.gl=+g('s7').value;applySet(lc)}
-function applySet(lc){if(lc){ST.set('calcLang',SET.lang);applyLang()}document.body.className=SET.theme==='amber'?'amber':SET.theme==='dark'?'dk':'';calc.style.setProperty('--ct',SET.ct);calc.style.setProperty('--gl',SET.gl);if(S.last!==null&&S.fresh)S.res=fmt(S.last);render();appRun();if(lc&&S.view==='set')buildSet()}
-function openSet(){S.view='set';S.sr=0;buildSet();render()}
-function setKey(id){if(['ac','eq','mode'].includes(id)){S.view='';return render()}if(id==='up'||id==='down'){S.sr=(S.sr+(id==='up'?7:1))%8;return hlSet()}
- const d=/^d([1-8])$/.exec(id);if(d){S.sr=d[1]-1;return hlSet()}
+function applySet(lc){if(lc)applyLang();dirtyUI();document.body.className=SET.theme==='amber'?'amber':SET.theme==='dark'?'dk':'';calc.style.setProperty('--ct',SET.ct);calc.style.setProperty('--gl',SET.gl);if(S.last!==null&&S.fresh)S.res=fmt(S.last);render();appRun();if(lc&&S.view==='set')buildSet()}
+function openSet(){S.snap=JSON.stringify(SET);BG.snap=BG.url;BG.msg='';S.view='set';S.sr=0;buildSet();render()}
+function setKey(id){if(id==='eq'&&S.sr===8){g('bgfile').click();return}if(id==='del'&&S.sr===8){clearBg();return}if(id==='eq'){saveSet();S.view='';S.snap=null;return render()}if(['ac','mode'].includes(id)){closeSet();return}if(id==='up'||id==='down'){S.sr=(S.sr+(id==='up'?8:1))%9;return hlSet()}
+ const d=/^d([1-9])$/.exec(id);if(d){S.sr=d[1]-1;return hlSet()}
  if(id==='plus'||id==='minus'){const e=g('s3b');if(S.sr===3){e.selectedIndex=(e.selectedIndex+(id==='plus'?1:9))%10;e.dispatchEvent(new Event('input'))}return}
- if(id==='left'||id==='right'){const dir=id==='right'?1:-1,el=g('s'+S.sr);if(el.type==='range')el.value=+el.value+dir*+el.step;else el.selectedIndex=(el.selectedIndex+dir+el.options.length)%el.options.length;el.dispatchEvent(new Event('input'))}}
+ if(S.sr===8)return;if(id==='left'||id==='right'){const dir=id==='right'?1:-1,el=g('s'+S.sr);if(el.type==='range')el.value=+el.value+dir*+el.step;else el.selectedIndex=(el.selectedIndex+dir+el.options.length)%el.options.length;el.dispatchEvent(new Event('input'))}}
 $('solar').onclick=()=>{SET.theme={green:'amber',amber:'dark',dark:'green'}[SET.theme];applySet()};
 // ---- apps
 const tk=x=>x.match(/[A-Za-z]+⁻¹\(|[A-Za-z]+\(|10\^\(|e\^\(|[√∛]\(|Ans|ᴇ|ʸ√|[0-9.]|./gu)||[];
@@ -272,10 +293,24 @@ function fit(){calc.style.zoom=1;calc.style.zoom=Math.min(1,(innerHeight-16)/cal
 const r1=render;render=function(){r1();fit()};
 addEventListener('resize',fit);addEventListener('orientationchange',fit);
 const U=()=>LG[SET.lang].u||LG.en.u;
+const BG={url:ST.get('calcBg',''),msg:''};
+function applyBg(){const h=document.documentElement;h.classList.toggle('hasbg',!!BG.url);if(BG.url)h.style.setProperty('--bgimg','url("'+BG.url+'")');else h.style.removeProperty('--bgimg')}
+function refSet(){if(S.view==='set')buildSet()}
+function isDirty(){return !!S.snap&&(JSON.stringify(SET)!==S.snap||BG.url!==BG.snap)}
+function dirtyUI(){const b=document.getElementById('savebtn');if(b)b.classList.toggle('dirty',isDirty())}
+function closeSet(){if(S.view!=='set')return;const sv=S.snap,d=isDirty();S.view='';S.snap=null;BG.msg='';if(sv&&d){Object.assign(SET,JSON.parse(sv));BG.url=BG.snap;applyBg();applySet(true)}else render()}
+function saveSet(){let big=false;ST.set('calcSet',JSON.stringify(SET));ST.set('calcLang',SET.lang);try{if(BG.url)localStorage.setItem('calcBg',BG.url);else localStorage.removeItem('calcBg')}catch(e){big=true}S.snap=JSON.stringify(SET);BG.snap=BG.url;BG.msg=big?U().bg.big:U().sv.saved;refSet()}
+function clearBg(){BG.url='';BG.msg=U().bg.cleared;applyBg();refSet()}
+$('bgfile').onchange=function(){const f=this.files[0];this.value='';if(!f)return;const bad=()=>{BG.msg=U().bg.err;refSet()};if(!/^image\//.test(f.type))return bad();
+ const r=new FileReader();r.onerror=bad;r.onload=()=>{const im=new Image();im.onerror=bad;im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+  let d;try{c.getContext('2d').drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.78)}catch(e){return bad()}
+  BG.url=d;BG.msg=U().bg.ok;applyBg();refSet()};im.src=r.result};r.readAsDataURL(f)};
 function syncMute(){const b=$('mute'),t=mute?U().off:U().on;b.classList.toggle('off',mute);b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-pressed',String(mute))}
 function applyLang(){const u=U(),l=$('lang');document.querySelector('.brand small').textContent=u.sub;$('solar').title=u.light;l.title=u.lang;l.querySelectorAll('b').forEach(b=>b.classList.toggle('on',b.dataset.l===SET.lang));syncMute()}
 $('mute').onclick=function(){mute=!mute;ST.set('calcMute',mute?'1':'0');if(mute){try{AC_&&AC_.state==='running'&&AC_.suspend()}catch(e){}}else beep('d5');syncMute();this.blur()};
-$('lang').onclick=function(){SET.lang=SET.lang==='vi'?'en':'vi';applySet(true);this.blur()};
+$('lang').onclick=function(){SET.lang=SET.lang==='vi'?'en':'vi';applySet(true);ST.set('calcLang',SET.lang);if(S.snap){const s=JSON.parse(S.snap);s.lang=SET.lang;S.snap=JSON.stringify(s)}this.blur()};
+[['alpha','VARIABLE'],['func','FUNCTION (Table)'],['cat','CATALOG'],['tools','TOOLS (° ′ ″)'],['pgup','PAGE UP'],['pgdn','PAGE DOWN'],['sd','FORMAT (S⇔D)'],['eq','EXE'],['ok','OK']].forEach(([k,t])=>{$('k_'+k).title=t});
+applyBg();applySet();
 applyLang();
 render();
 </script></body></html>
